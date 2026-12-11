@@ -1,2 +1,71 @@
 # Friendscircle-
 Friends Photo and Video Sharing Website
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend Circle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
+header{background:#182b45;padding:22px}
+h1{color:#54d5ff}
+main{padding:20px}
+input,button{padding:13px;margin:8px;border-radius:9px;border:0}
+button{background:#078bd2;color:white;font-weight:bold}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.item{background:#25364b;padding:10px;border-radius:12px}
+.item img,.item video{width:100%;height:auto}
+a{color:#54d5ff;display:block;margin:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Friend Circle ❤️</h1>
+<p>Share Memories With Friends</p>
+</header>
+<main>
+<div id="login">
+<h2>Welcome Friends</h2>
+<input type="password" id="pass" placeholder="Enter Website Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+<div id="vault" hidden>
+<h2>Upload Photo & Video</h2>
+<input type="file" id="files" accept="image/*,video/*" multiple>
+<button onclick="upload()">Upload</button>
+<div id="gallery"></div>
+</div>
+</main>
+<script>
+function login(){
+if(document.getElementById('pass').value==='PradasanPhoto'){
+document.getElementById('login').hidden=true;
+document.getElementById('vault').hidden=false;
+}else{
+document.getElementById('msg').textContent='Wrong Password';
+}
+}
+function upload(){
+const files=document.getElementById('files').files;
+for(const file of files){
+const url=URL.createObjectURL(file);
+const box=document.createElement('div');
+box.className='item';
+const media=document.createElement(file.type.startsWith('video/')?'video':'img');
+media.src=url;
+if(media.tagName==='VIDEO')media.controls=true;
+const link=document.createElement('a');
+link.href=url;
+link.download=file.name;
+link.textContent='Download Original';
+box.append(media,link);
+document.getElementById('gallery').append(box);
+}
+}
+</script>
+</body>
+</html>
